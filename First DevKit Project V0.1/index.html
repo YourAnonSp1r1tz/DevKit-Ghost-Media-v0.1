@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Nexora Dashboard Alpha Build v0.1</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: radial-gradient(circle at top, #061521, #000);
+  color: white;
+  overflow: hidden;
+}
+
+.header {
+  padding: 18px;
+  font-size: 26px;
+  color: #00ffcc;
+}
+
+/* ROOT APP */
+#app {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+/* HOME MENU */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 30px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+/* CARDS */
+.card {
+  height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  border: 2px solid rgba(0,255,204,0.15);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75);
+}
+
+.label {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 8px;
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+}
+
+/* PAGES */
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.page.active {
+  transform: translateX(0%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+/* TILE */
+.tile {
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.tile:hover {
+  transform: scale(1.06);
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  padding: 5px;
+  font-size: 13px;
+}
+
+/* BACK BUTTON */
+.back {
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,255,204,0.3);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  cursor: pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">NEXORA DASHBOARD</div>
+
+<div id="app">
+
+<!-- HOME -->
+<div id="home" class="menu page active">
+
+<div class="card" onclick="openPage('apps')">
+<img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb">
+<div class="label">Apps</div>
+</div>
+
+<div class="card" onclick="openPage('yarrlist')">
+<img src="pirate.png">
+<div class="label">YarrList</div>
+</div>
+
+</div>
+
+<!-- APPS -->
+<div id="apps" class="page">
+<button class="back" onclick="goBack()">⬅ Back</button>
+<div class="grid">
+
+<div class="tile" onclick="go('https://www.youtube.com')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg">
+<div class="title">YouTube</div>
+</div>
+
+<div class="tile" onclick="go('https://www.netflix.com')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg">
+<div class="title">Netflix</div>
+</div>
+
+<div class="tile" onclick="go('https://www.hulu.com')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Hulu_Logo.svg">
+<div class="title">Hulu</div>
+</div>
+
+</div>
+</div>
+
+<!-- GAMES -->
+<div id="games" class="page">
+<button class="back" onclick="goBack()">⬅ Back</button>
+<div class="grid">
+
+<div class="tile">
+<img src="https://upload.wikimedia.org/wikipedia/en/4/44/Call_of_Duty_Modern_Warfare_3_box_art.png">
+<div class="title">MW3</div>
+</div>
+
+<div class="tile">
+<img src="https://upload.wikimedia.org/wikipedia/en/1/1f/GTA_V_cover.jpg">
+<div class="title">GTA V</div>
+</div>
+
+</div>
+</div>
+
+<!-- EMULATORS -->
+<div id="emulators" class="page">
+<button class="back" onclick="goBack()">⬅ Back</button>
+<div class="grid">
+
+<div class="tile">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Settings_icon.png">
+<div class="title">RetroArch</div>
+</div>
+
+</div>
+</div>
+
+<!-- YARRLIST -->
+<div id="yarrlist" class="page">
+<button class="back" onclick="goBack()">⬅ Back</button>
+<div class="grid">
+
+<div class="tile" onclick="openPage('anime')">
+<img src="anime.png">
+<div class="title">Anime</div>
+</div>
+
+<div class="tile">
+<img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba">
+<div class="title">Movies / Shows</div>
+</div>
+
+</div>
+</div>
+
+<!-- ANIME -->
+<div id="anime" class="page">
+<button class="back" onclick="goBack()">⬅ Back</button>
+<div class="grid">
+
+<div class="tile" onclick="go('https://anime.nexus')">
+<img src="NEXUS.png">
+<div class="title">NEXUS</div>
+</div>
+
+<div class="tile" onclick="go('https://animekai.to/home')">
+<img src="https://images.unsplash.com/photo-1613376023733-0a73315d9b06">
+<div class="title">AnimeKai</div>
+</div>
+
+<div class="tile" onclick="go('https://9animetv.to')">
+<img src="9ANIME.png">
+<div class="title">9Anime</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+let stack = [];
+
+function setPage(id) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function openPage(id) {
+  const current = document.querySelector('.page.active');
+  if (current) stack.push(current.id);
+
+  setPage(id);
+}
+
+function goBack() {
+  const last = stack.pop();
+  if (last) setPage(last);
+  else setPage('home');
+}
+
+function go(url) {
+  window.location.href = url;
+}
+
+/* keyboard escape */
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') goBack();
+});
+
+</script>
+
+</body>
+</html>
